@@ -1,6 +1,6 @@
 ---
 name: pragmatic-mode
-description: Work in pragmatic mode on any code change. Close functional requirements with the user, prototype UI choices, build the smallest extension of existing systems, prove it with visual QA evidence and a compact E2E suite, self-review for complexity, and finish with a PR. Use for /pragmatic-mode, $pragmatic-mode, or when repository instructions ask for this workflow.
+description: Work in pragmatic mode on any code change. Close functional requirements with the user, prototype UI choices, build the smallest extension of existing systems, prove it with visual QA evidence and a compact E2E suite, review it adversarially, and finish with a PR. Use for /pragmatic-mode, $pragmatic-mode, or when repository instructions ask for this workflow.
 ---
 
 # Pragmatic mode
@@ -54,10 +54,9 @@ end is the PR.
    changing, or running tests. Do a visual QA pass over the real app with
    browser use, or computer use when browser use is unavailable, and attach
    the captures to the chat. Delivery is not done without them.
-5. **Self-review.** Read `../pragmatic-review/SKILL.md` from this file's folder
-   and apply it to your own diff. Favor findings that trim the change or remove
-   complexity. Apply each simplification that preserves the outcome, then
-   rerun the verification it affects.
+5. **Adversarial review.** Follow [references/review.md](references/review.md):
+   a fresh skeptical reviewer per round, findings judged and applied by you,
+   rounds repeated by what the fixes changed.
 6. **PR.** Follow [references/pr.md](references/pr.md).
 
 ## Delegation
@@ -65,10 +64,11 @@ end is the PR.
 A subagent does not inherit this skill. Start every subagent brief with:
 `Read <absolute path of this file> and follow its policies as a delegate. Skip
 the gates and the PR; do only the task below.` Then give the goal and the task.
-You own the delegate's work: review its diff before building on it.
+You own the delegate's work: review its diff before building on it. The
+reviewer in step 5 gets its own brief, not this one.
 
 ## Final reply
 
 Lead with the goal. Then give the functional change, the QA captures, each
-added test and the completed outcome it proves, what the self-review trimmed,
-the PR link, and any material limits on what was verified.
+added test and the completed outcome it proves, what the review found, what
+you applied, what you rejected and why, the PR link, and any material limits on what was verified.
