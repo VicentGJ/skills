@@ -12,11 +12,11 @@ npx skills add VicentGJ/skills -g -a claude-code -a codex -y
 
 This puts the skills in `~/.agents/skills/`, which Codex reads, and symlinks them into `~/.claude/skills/` for Claude Code. Selecting `codex` is what places them under `.agents`; with `-a claude-code` alone, the CLI copies them into `~/.claude/skills/` instead. Drop `-g` to install into the current project, or drop `-y` to pick skills and agents interactively.
 
-`pragmatic-mode` runs `pragmatic-review` as its self-review step, so install both.
+`pragmatic-mode` runs `pragmatic-review` as its adversarial review step, so install both.
 
 ## Available skills
 
-- [pragmatic-mode](skills/pragmatic-mode/SKILL.md): a working mode, not a one-off utility. Once invoked, the agent follows it for the rest of the session: requirements interview, UI prototypes to pick from, minimal implementation that extends existing systems, visual QA with captured evidence and a compact E2E suite, self-review with `pragmatic-review`, and a PR.
+- [pragmatic-mode](skills/pragmatic-mode/SKILL.md): a working mode, not a one-off utility. Once invoked, the agent follows it for the rest of the session: requirements interview, UI prototypes to pick from, minimal implementation that extends existing systems, visual QA with captured evidence and a compact E2E suite, adversarial review rounds with `pragmatic-review`, and a PR.
 - [pragmatic-review](skills/pragmatic-review/SKILL.md): explain functional changes, assess complexity file by file, challenge unnecessary machinery, and evaluate architectural fit with evidence. Invoke it explicitly with the change or PR to review.
 
 ## Turn pragmatic mode on for a repository
