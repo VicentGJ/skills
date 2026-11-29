@@ -100,7 +100,8 @@ Write it the way one person explains a change to another who knows the
 product but has not read the code. They must understand it on one read.
 
 1. **Decision.** One or two sentences: merge, simplify first, or fix first,
-   and the main reason, in terms of what users get.
+   and the main reason, in terms of what users get. Leave how you verified it
+   to the details.
 2. **What the change does.** What users and operators get today and after the
    change, as outcomes. Not how the code achieves them.
 3. **Each problem**, blocking ones first, in this order:
@@ -110,12 +111,13 @@ product but has not read the code. They must understand it on one read.
    - how you know, in one sentence;
    - the fix, as an idea.
 
-   For a simplification: what could be simpler, what the simpler version
-   looks like in plain words, and why users would see no difference. With no
+   Simplifications are problems too, and each one belongs here even when it
+   is not blocking: what could be simpler, what the simpler version looks
+   like in plain words, and why users would see no difference. With no
    problems, say so in one sentence.
 
 Use the words of the product and its users. Leave code names, line numbers,
-and API fields to the details. Use the distinctions from your analysis (new or
+API fields, commit hashes, and test results to the details. Use the distinctions from your analysis (new or
 inherited, blocking or urgent, merged or deployed) to decide. Mention one only
 when it changes what the reader should do.
 
