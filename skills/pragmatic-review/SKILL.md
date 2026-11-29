@@ -6,115 +6,130 @@ disable-model-invocation: true
 
 # Pragmatic review
 
-Invoking this skill requests the complete review below, including the functional
-explanation and complexity assessment when there are no actionable findings.
-Resolve the PR, branch, diff, or merge conflict from the invocation and current
-conversation; ask only when the target is ambiguous. Keep the work to analysis
-unless implementation or publishing a review is also requested.
+Invoking this skill asks for the full review below, even when there is nothing
+to fix. Find the PR, branch, diff, or merge conflict from the invocation and
+the conversation. Ask only when the target is unclear. Analyze only, unless
+the user also asks you to implement changes or publish the review.
 
-## 1. Establish actual behavior
+Steps 1 to 3 are your analysis. Keep them internal. Step 4 is the report.
 
-Pin the reviewed head and base. Read the request, applicable `AGENTS.md` or
-`CLAUDE.md`, architectural guidance, and connected code. Trace materially changed
-operations through their callers and owners, including related repositories and
-feature branches where needed. Use the implementation to establish behavior;
-treat the PR description as intent to verify.
+## 1. Find out what the change actually does
 
-Establish what users, operators, and other clients experience before and after.
-Include relevant state, failure/recovery paths, compatibility, configuration,
-and deployment effects. Separate required outcomes from implementation choices,
-and merged source from deployed or physically verified behavior. For merge
-conflicts, establish both sides' intent and what the resolution must preserve.
+Pin the head and base you review. Read the request, any `AGENTS.md` or
+`CLAUDE.md`, architecture docs, and the code the change connects to. Follow
+each changed operation through its callers and owners, into related
+repositories or branches when needed. The code tells you the behavior. The PR
+description only tells you the intent, which you check against the code.
 
-**Complete when:** every changed operation has a supported before/after account;
-remaining gaps require a product decision or unavailable evidence.
+Work out what users, operators, and other clients see before and after the
+change. Cover state, failures and recovery, compatibility, configuration, and
+deployment. Keep apart what the change must achieve and how it chose to
+achieve it. Keep apart merged code and behavior someone verified in a
+deployment or on real hardware. For a merge conflict, work out what each side
+intended and what the resolution must keep.
 
-## 2. Account for and challenge complexity
+**Done when:** you can say, with evidence, what each changed operation did
+before and does now. Any gap left needs a product decision or evidence you
+cannot get.
 
-Inspect every changed file, including tests, documentation, configuration, and
-generated files. Identify its contribution to the functional outcome and the
-complexity added or removed: branches, state, abstractions, dependencies,
-coupling, duplication, and operating or maintenance work. Use diff counts as
-context, not as a substitute for this assessment.
+## 2. Weigh the complexity
 
-For each added mechanism, inspect the closest existing owner, operation, library,
-or framework capability. Compare reuse or extension with the proposed structure
-through writers, consumers, synchronization, and recovery. Distinguish necessary
-behavior from avoidable implementation. Make simpler alternatives concrete:
-what to remove, inline, consolidate, or delegate, and why the same outcome holds.
-Justify retained complexity rather than recommending deletion for its own sake.
+Read every changed file, including tests, docs, configuration, and generated
+files. For each, note what it does for the outcome and what complexity it adds
+or removes. Line counts are context, not the assessment.
 
-Judge tests by the meaningful regression they catch, its likelihood and
-consequence, and whether existing coverage already protects the outcome.
-Include fixtures, mocks, and production parameters or abstractions added solely
-for testing in their cost. For trivial rendering or formatting, prefer an
-assertion in an existing integration scenario; recommend removing standalone
-tests that merely exercise framework states or mirror the implementation,
-along with any unnecessary test-only production seams. Justify keeping extra
-coverage by the application risk it protects, not by passing tests or a list
-of success, failure, and pending cases.
+For each new mechanism, find the closest existing code, library, or framework
+feature that already does this job. Compare extending it with the new
+structure: who writes the data, who reads it, how they stay in sync, how it
+recovers from failure. When a simpler version exists, make it concrete: what
+to remove, inline, merge, or hand to existing code, and why the outcome stays
+the same. When complexity is needed, say why. Never recommend deleting
+something just because it is code.
 
-Distinguish documentation that explains a non-obvious operating constraint
-from restating the code. Follow the repository's own testing and documentation
-policies.
+Judge each test by the regression it catches, how likely and how costly that
+regression is, and whether existing tests already catch it. Count fixtures,
+mocks, and production hooks added only for tests as part of its cost. For
+trivial rendering or formatting, prefer one assertion in an existing scenario.
+Recommend removing tests that only exercise framework states or mirror the
+implementation, and any production hook that exists only for them. Keep extra
+tests only for the real risk they cover.
 
-Assess ownership, boundaries, dependencies, public contracts, and existing
-patterns against documented architectural rules. Cite the rule and concrete
-location for a violation; label inferred conventions and personal design
-preferences separately. Distinguish introduced problems from inherited debt,
-and honor accepted product tradeoffs.
+Keep docs that explain a constraint the code cannot show. Flag docs that
+restate the code. Follow the repository's own testing and docs policies.
 
-**Complete when:** every changed file is accounted for, and each material
-mechanism has a justified keep/simplify/remove assessment and an architectural
-basis, or a specific unresolved question.
+Check ownership, boundaries, dependencies, public contracts, and existing
+patterns against the documented architecture rules. For a violation, cite the
+rule and the location. Mark conventions you inferred, and your own
+preferences, as such. Keep apart problems this change introduces and problems
+it inherits. Respect tradeoffs the product already accepted.
 
-## 3. Validate and prioritize
+**Done when:** every changed file is accounted for, and each important
+mechanism is marked keep, simplify, or remove with a reason, or left as a
+specific open question.
 
-For candidate findings, establish the reachable trigger, independently supported
-expectation, concrete consequence, and attribution to the change. Try to disprove
-them using actual guards, constraints, and recovery. When one issue reveals a
-pattern, check the rest of the change and its consumers for the same pattern.
+## 3. Test your findings
 
-Use focused checks under project guidance to settle material uncertainty.
-Distinguish source inspection, automated results, runtime observations, and
-physical or production acceptance. Weigh credible occurrence, severity, recovery,
-and scope against correction cost. Separate functional defects, worthwhile
-simplifications, and architectural violations; keep merge-blocking status
-distinct from urgency. Revise conclusions when evidence or clarified intent
-changes their basis.
+For each possible finding, establish what triggers it, what the right behavior
+is and where that is defined, what goes wrong, and whether this change causes
+it. Try to disprove it with the guards, constraints, and recovery that really
+exist. When one finding reveals a pattern, look for it across the rest of the
+change and its callers.
 
-**Complete when:** findings and simplifications are supported and worth acting
-on, or narrowed to the exact evidence or decision needed. Keep discarded
-candidates and routine investigation internal.
+Run focused checks, within the project's rules, to settle real doubts. Keep
+apart what you read in code, what tests showed, what you saw at runtime, and
+what was accepted in production. Weigh how likely, how severe, how recoverable,
+and how widespread a problem is against the cost of fixing it. Keep defects,
+simplifications, and architecture violations apart. Whether a finding blocks
+the merge is a separate question from how urgent it is. Change your
+conclusion when new evidence or a clarified intent changes its basis.
 
-## 4. Deliver the complete review
+**Done when:** each finding is backed and worth acting on, or narrowed to the
+exact evidence or decision still needed. Drop discarded candidates and your
+investigation notes from the report.
 
-Lead with a short overall verdict, then provide these five parts in order.
-Scale detail to the change and the user's requested brevity; a findings list
-alone does not satisfy this skill.
+## 4. Write the report
 
-1. **Functional explanation.** Explain the changes in plain language, primarily
-   from the user's or operator's perspective: what happens today, what happens
-   afterward, and practical consequences. Introduce internal mechanics only
-   where they explain the behavior, a tradeoff, or an operating requirement.
-2. **File-by-file complexity.** Use a table with file, functional contribution,
-   complexity added/removed, and keep/simplify/remove assessment with a reason.
-   Include additions/deletions when available. Account for every changed file;
-   group only equivalent mechanical or generated changes, naming the files.
-3. **Pushback.** Identify which complexity earns its cost and which can be
-   reduced while preserving the outcome. Give the smallest coherent alternative
-   and its tradeoff. Include useful simplifications even when they are not bugs;
-   refer to the table rather than repeating it.
-4. **Architectural fit.** State whether the changes respect and contribute to
-   this codebase's established architecture. Support concrete violations or
-   improvements with rules and locations. If documentation is absent, say what
-   evidence supports an inferred convention instead of inventing a standard.
-5. **Recommendation and evidence.** State whether to merge, simplify, or fix
-   first. Prioritize actionable findings with location, trigger, consequence,
-   justified severity, and smallest correction. Separate blocking findings from
-   optional improvements. Report meaningful verification and material limits;
-   state plainly when there are no actionable findings.
+The reader is the author of the change, or a reviewer deciding what happens
+next. They must understand every part on one read, without asking you to
+explain it again.
 
-**Complete when:** the user can understand the feature, account for its cost,
-judge its architectural fit, and decide what should happen next without asking
-for these explanations separately.
+How to write it:
+
+- Open each part with the context the reader needs, in one sentence.
+- Write short, active sentences, one idea each.
+- Name the real files, functions, and domain terms. Use the project's glossary
+  terms when it has one.
+- Say what concretely happens, not which category it falls into. "Two
+  services now write `machine.status`" is useful. "Adds coupling" is not.
+- Make every part readable on its own. Never point the reader to another part
+  to understand this one.
+
+Write these parts in this order. Keep every part even when there is nothing to
+fix. Scale its length to the size of the change and to any brevity the user
+asks for.
+
+1. **Verdict.** One sentence: merge, simplify first, or fix first, and the main
+   reason.
+2. **What the change does.** For users and operators: what happens today, what
+   happens after, and what that means in practice. Mention internal mechanics
+   only where they explain the behavior, a tradeoff, or an operating need.
+3. **Findings.** Blocking findings first, then simplifications. Each finding
+   has:
+   - a title that states the problem as a plain claim;
+   - its location;
+   - for a defect, when it happens and what goes wrong;
+   - for a simplification, the change to make as a short before/after `diff`
+     block, why the outcome stays the same, and what it removes;
+   - the smallest fix, and whether it blocks the merge.
+
+   With no findings, say so in one sentence.
+4. **Architectural fit.** Does the change follow this codebase's architecture?
+   Back each violation or improvement with the rule and location. Without
+   documented rules, say what evidence supports the convention you inferred.
+5. **File by file.** A table with columns for file, what it does for the
+   change, lines added and removed when available, and keep, simplify, or
+   remove. Keep each cell to a few words. For simplify or remove, name the
+   finding's title. Include every changed file. Group only equivalent
+   mechanical or generated changes, naming the files.
+6. **Verification and limits.** What you checked and how, and what you could
+   not check.
