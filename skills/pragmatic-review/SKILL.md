@@ -89,47 +89,55 @@ investigation notes from the report.
 
 ## 4. Write the report
 
-The reader is the author of the change, or a reviewer deciding what happens
-next. They must understand every part on one read, without asking you to
-explain it again.
+The report has two layers. The explanation tells the reader what to do and
+why. The details give them what they need to act on it. Never copy the shape
+of your analysis into the report: trigger, expectation, consequence, and
+attribution are how you decided, not how you explain.
 
-How to write it:
+### Explanation
 
-- Open each part with the context the reader needs, in one sentence.
-- Write short, active sentences, one idea each.
-- Name the real files, functions, and domain terms. Use the project's glossary
-  terms when it has one.
-- Say what concretely happens, not which category it falls into. "Two
-  services now write `machine.status`" is useful. "Adds coupling" is not.
-- Make every part readable on its own. Never point the reader to another part
-  to understand this one.
+Write it the way one person explains a change to another who knows the
+product but has not read the code. They must understand it on one read.
 
-Write these parts in this order. Keep every part even when there is nothing to
-fix. Scale its length to the size of the change and to any brevity the user
-asks for.
+1. **Decision.** One or two sentences: merge, simplify first, or fix first,
+   and the main reason, in terms of what users get.
+2. **What the change does.** What users and operators get today and after the
+   change, as outcomes. Not how the code achieves them.
+3. **Each problem**, blocking ones first, in this order:
+   - the rule or intent at stake, in plain words;
+   - what goes wrong, for whom, and when;
+   - why it happens;
+   - how you know, in one sentence;
+   - the fix, as an idea.
 
-1. **Verdict.** One sentence: merge, simplify first, or fix first, and the main
-   reason.
-2. **What the change does.** For users and operators: what happens today, what
-   happens after, and what that means in practice. Mention internal mechanics
-   only where they explain the behavior, a tradeoff, or an operating need.
-3. **Findings.** Blocking findings first, then simplifications. Each finding
-   has:
-   - a title that states the problem as a plain claim;
-   - its location;
-   - for a defect, when it happens and what goes wrong;
-   - for a simplification, the change to make as a short before/after `diff`
-     block, why the outcome stays the same, and what it removes;
-   - the smallest fix, and whether it blocks the merge.
+   For a simplification: what could be simpler, what the simpler version
+   looks like in plain words, and why users would see no difference. With no
+   problems, say so in one sentence.
 
-   With no findings, say so in one sentence.
-4. **Architectural fit.** Does the change follow this codebase's architecture?
+Use the words of the product and its users. Leave code names, line numbers,
+and API fields to the details. Use the distinctions from your analysis (new or
+inherited, blocking or urgent, merged or deployed) to decide. Mention one only
+when it changes what the reader should do.
+
+Draft the explanation, then rewrite it as if the reader had asked you to say
+it again, plainly, like one human talking to another. Keep only the rewrite.
+
+### Details
+
+Under a `Details` heading, for the reader who acts on the review:
+
+1. **Per problem.** The location as links, the exact code-level fix, a
+   before/after `diff` block for each simplification, any test to add, and
+   whether it blocks the merge.
+2. **Architectural fit.** Does the change follow this codebase's architecture?
    Back each violation or improvement with the rule and location. Without
    documented rules, say what evidence supports the convention you inferred.
-5. **File by file.** A table with columns for file, what it does for the
+3. **File by file.** A table with columns for file, what it does for the
    change, lines added and removed when available, and keep, simplify, or
-   remove. Keep each cell to a few words. For simplify or remove, name the
-   finding's title. Include every changed file. Group only equivalent
-   mechanical or generated changes, naming the files.
-6. **Verification and limits.** What you checked and how, and what you could
+   remove. Keep each cell to a few words. Include every changed file. Group
+   only equivalent mechanical or generated changes, naming the files.
+4. **Verification and limits.** What you checked and how, and what you could
    not check.
+
+Keep every part even when there is nothing to fix. Scale the length to the
+size of the change and to any brevity the user asks for.
