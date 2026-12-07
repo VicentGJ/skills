@@ -18,6 +18,7 @@ This puts the skills in `~/.agents/skills/`, which Codex reads, and symlinks the
 
 - [pragmatic-mode](skills/pragmatic-mode/SKILL.md): a working mode, not a one-off utility. Once invoked, the agent follows it for the rest of the session: requirements interview, UI prototypes to pick from, minimal implementation that extends existing systems, visual QA with captured evidence and a compact E2E suite, adversarial review rounds with `pragmatic-review`, and a PR.
 - [pragmatic-review](skills/pragmatic-review/SKILL.md): explain functional changes, assess complexity file by file, challenge unnecessary machinery, and evaluate architectural fit with evidence. Invoke it explicitly with the change or PR to review.
+- [pragmatic-comments](skills/pragmatic-comments/SKILL.md): cut code comment slop. Drops comments that restate the code or narrate its design, and keeps only API docs and clarifications of real ambiguity, written so they cannot go stale. Applies while writing code, or cleans up a diff or a whole PR on request.
 
 ## Turn pragmatic mode on for a repository
 
