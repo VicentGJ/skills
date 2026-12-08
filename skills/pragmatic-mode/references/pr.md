@@ -13,3 +13,8 @@
 3. Up to three bullets on what reviewers should watch for.
 4. A compact outline of the structural changes: schemas, types, file tree,
    component or call flow. Show modified shapes in `diff` blocks.
+
+If the repository has a pull request template, use it as the skeleton and
+keep every section and checklist it has. Put each item above, and the QA
+evidence from the verify step, in the template section that asks for it.
+Add what has no matching section after the template.
