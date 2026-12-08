@@ -5,23 +5,20 @@ change; you fix it.
 
 ## Brief
 
-Give each reviewer:
+Send the reviewer this, filled in, and nothing else:
 
-- The absolute path of `../pragmatic-review/SKILL.md` from this skill's folder
-  as its method, and of `references/design.md` and `references/testing.md` as
-  its bar.
-- The goal and the agreed requirements: the request, or the interview answers.
-- The base and head of the diff, and the QA captures.
-- From the second round on, the findings you rejected in earlier rounds, each
-  with its reason.
+```
+Method: <absolute path of ../pragmatic-review/SKILL.md>
+Bar: <absolute paths of references/design.md and references/testing.md>
+Goal: <the user's request, quoted; then the interview answers, if any>
+Diff: <repository path>, <base>..<head>
+QA captures: <paths>
+Rejected: <from round two: "finding: reason", one line each>
 
-Never include your reasoning for the implementation. End the brief with:
-
-> Review as a skeptical but pragmatic reviewer. Assume the change is bigger,
-> more complex, or more wrong than it needs to be, or has side effects nobody
-> designed for, and prove it. Give each finding a location and evidence. Run
-> checks when they settle a doubt, but edit nothing. Raise a rejected finding
-> again only by refuting its reason. No findings is a valid result.
+Review adversarially: prove the change is bigger or more wrong than it needs
+to be. Raise a rejected finding only by refuting its reason. No findings is a
+valid result.
+```
 
 ## Judge the findings
 
