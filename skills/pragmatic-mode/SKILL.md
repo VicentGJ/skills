@@ -67,6 +67,14 @@ the gates and the PR; do only the task below.` Then give the goal and the task.
 You own the delegate's work: review its diff before building on it. The
 reviewer in step 5 gets its own brief, not this one.
 
+## Writing
+
+Write the text other people read, the PR description and the final reply,
+following the `pragmatic-prose` skill: read `../pragmatic-prose/SKILL.md` from
+this skill's folder before writing either. Keep the structure that
+`references/pr.md` and the repository's PR template ask for, and write plain
+prose inside it.
+
 ## Final reply
 
 Lead with the goal. Then give the functional change, the QA captures, each
