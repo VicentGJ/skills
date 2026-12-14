@@ -96,8 +96,10 @@ attribution are how you decided, not how you explain.
 
 ### Explanation
 
-Write it the way one person explains a change to another who knows the
-product but has not read the code. They must understand it on one read.
+Write it following the `pragmatic-prose` skill: read
+`../pragmatic-prose/SKILL.md` from this skill's folder before drafting. The
+reader knows the product but has not read the code. Cover these points, in
+this order:
 
 1. **Decision.** One or two sentences: merge, simplify first, or fix first,
    and the main reason, in terms of what users get. Leave how you verified it
@@ -117,12 +119,10 @@ product but has not read the code. They must understand it on one read.
    problems, say so in one sentence.
 
 Use the words of the product and its users. Leave code names, line numbers,
-API fields, commit hashes, and test results to the details. Use the distinctions from your analysis (new or
-inherited, blocking or urgent, merged or deployed) to decide. Mention one only
-when it changes what the reader should do.
-
-Draft the explanation, then rewrite it as if the reader had asked you to say
-it again, plainly, like one human talking to another. Keep only the rewrite.
+API fields, commit hashes, and test results to the details. Use the
+distinctions from your analysis (new or inherited, blocking or urgent, merged
+or deployed) to decide. Mention one only when it changes what the reader
+should do.
 
 ### Details
 
