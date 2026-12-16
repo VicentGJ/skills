@@ -1,6 +1,6 @@
 ---
 name: pragmatic-review
-description: Explain functional changes, assess complexity file by file, challenge unnecessary machinery, and evaluate architectural fit with evidence.
+description: Explain what a change does, assess complexity file by file, challenge unnecessary machinery, and evaluate its fit with the codebase and the stack's documented use, with evidence.
 disable-model-invocation: true
 ---
 
@@ -63,6 +63,12 @@ rule and the location. Mark conventions you inferred, and your own
 preferences, as such. Keep apart problems this change introduces and problems
 it inherits. Respect tradeoffs the product already accepted.
 
+Check how the change uses the stack's frameworks and libraries against their
+official docs, and against their source where the docs are silent. Does it use
+the documented mechanism for the job, work around it, or rebuild it? Where the
+change stops short of integrating with part of the stack, find out whether
+that work is planned elsewhere or simply missing.
+
 **Done when:** every changed file is accounted for, and each important
 mechanism is marked keep, simplify, or remove with a reason, or left as a
 specific open question.
@@ -98,7 +104,8 @@ attribution are how you decided, not how you explain.
 
 Write it following the `pragmatic-prose` skill: read
 `../pragmatic-prose/SKILL.md` from this skill's folder before drafting. The
-reader knows the product but has not read the code. Cover these points, in
+reader knows the product but has not read the code. Answer, in the user's
+words, every question they asked with the invocation. Cover these points, in
 this order:
 
 1. **Decision.** One or two sentences: merge, simplify first, or fix first,
@@ -134,12 +141,15 @@ Under a `Details` heading, for the reader who acts on the review:
 2. **Architectural fit.** Does the change follow this codebase's architecture?
    Back each violation or improvement with the rule and location. Without
    documented rules, say what evidence supports the convention you inferred.
+   Then, for each framework or library the change leans on, whether it uses
+   it the way the docs intend, linking the pages you checked, and any
+   integration left for later.
 3. **File by file.** A table with columns for file, what it does for the
    change, lines added and removed when available, and keep, simplify, or
    remove. Keep each cell to a few words. Include every changed file. Group
    only equivalent mechanical or generated changes, naming the files.
-4. **Verification and limits.** What you checked and how, and what you could
-   not check.
+4. **Verification and limits.** What you checked and how, including the
+   docs you read, and what you could not check.
 
 Keep every part even when there is nothing to fix. Scale the length to the
 size of the change and to any brevity the user asks for.
