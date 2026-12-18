@@ -1,7 +1,6 @@
 ---
 name: pragmatic-review
 description: Explain what a change does, assess complexity file by file, challenge unnecessary machinery, and evaluate its fit with the codebase and the stack's documented use, with evidence.
-disable-model-invocation: true
 ---
 
 # Pragmatic review
