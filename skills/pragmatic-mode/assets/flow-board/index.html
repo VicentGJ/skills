@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Prototype flow board</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--alt:light-dark(#efefed,#212120);--ink:light-dark(#161616,#f1f1ef);--dim:light-dark(#5d5d59,#a9a9a3);--line:light-dark(#cfcfca,#44443f);--hot:light-dark(#c2256b,#ff7db3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header,section{padding:28px max(16px,calc((100vw - 1400px)/2))}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px}h2{font-size:24px;line-height:1.2;margin:0}p{margin:4px 0;max-width:75ch}
+section:nth-of-type(odd){background:var(--alt)}
+.top{display:flex;gap:16px;align-items:center;margin-bottom:20px;flex-wrap:wrap}.top>div{flex:1 1 300px}
+.key{font-size:32px;font-weight:700;width:56px;height:56px;display:grid;place-items:center;background:var(--ink);color:var(--bg);border-radius:8px}
+.dim{color:var(--dim)}
+ol{list-style:none;margin:0;padding:0 0 8px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,380px);gap:36px;overflow-x:auto}
+li{position:relative}
+li:not(:last-child)::after{content:"→";position:absolute;right:-29px;top:56px;font-size:22px;line-height:1}
+button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.main{background:var(--ink);color:var(--bg)}
+.shot{padding:0;display:block;overflow:hidden;max-width:100%}.shot img{display:block;max-width:100%;max-height:420px}
+li b{display:block;margin-top:10px}li small{display:block;font-size:14px;margin-top:2px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:12px 16px;background:var(--alt);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar span{flex:1 1 180px}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#stage{flex:1;display:grid;place-items:center;min-height:0}
+#frame{position:relative;line-height:0}#frame img{max-width:100%;max-height:calc(100dvh - 190px);border:1px solid var(--line)}
+.hot{position:absolute;min-height:0;padding:0;background:color-mix(in srgb,var(--hot) 14%,transparent);border:2px solid var(--hot);border-radius:6px}
+</style></head><body>
+<header><h1 id="title"></h1><p id="ask"></p><p class="dim">Click any screen to walk through that proposal.</p></header>
+<main id="main"></main>
+<dialog id="player" aria-label="Walkthrough"><div class="bar" id="bar"></div><div id="stage"><div id="frame"></div></div><div class="bar" id="acts"></div></dialog>
+<script src="flows.js"></script>
+<script>{
+const F=window.FLOWS,P=F.proposals,$=i=>document.getElementById(i),key=i=>String.fromCharCode(65+i)
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const find=(p,id)=>{const n=P[p].screens.findIndex(s=>s.id===id);if(n<0)throw Error(`Proposal ${key(p)} has no screen "${id}"`);return n}
+let p=0,s=0,past=[]
+$('title').textContent=F.title;$('ask').textContent=F.ask||'Reply in the chat with the letter you pick, or say what to mix.'
+P.forEach((x,i)=>$('main').append(el('section',{},
+  el('div',{className:'top'},el('div',{className:'key',style:'flex:none',textContent:key(i)}),
+    el('div',{},el('h2',{textContent:x.name}),el('p',{textContent:x.pitch})),
+    el('button',{className:'main',textContent:`Walk through ${key(i)}`,onclick:()=>open(i,0)})),
+  el('ol',{},...x.screens.map((c,n)=>el('li',{},
+    el('button',{className:'shot',ariaLabel:`Open ${c.name}`,onclick:()=>open(i,n)},el('img',{src:c.img,alt:c.name})),
+    el('b',{textContent:c.name}),
+    ...(c.actions||[]).map(a=>{const t=find(i,a.to);return el('small',{className:t===n+1?'':'dim',textContent:t===n+1?`${a.do} →`:`${a.do}: goes to ${P[i].screens[t].name}`})})))))))
+const go=n=>{past.push(s);s=n;draw()},open=(i,n)=>{p=i;s=n;past=[];draw();if(!$('player').open)$('player').showModal()}
+const back=()=>{if(past.length){s=past.pop();draw()}}
+function draw(){
+  const x=P[p],c=x.screens[s],acts=c.actions||[],[w,h]=c.viewport||F.viewport
+  $('bar').replaceChildren(...P.map((q,i)=>el('button',{textContent:key(i),ariaLabel:`Proposal ${key(i)}, ${q.name}`,ariaPressed:String(i===p),onclick:()=>open(i,0)})),
+    el('span',{},el('strong',{textContent:x.name}),` / ${c.name}`),
+    el('button',{textContent:'Back',onclick:back}),el('button',{textContent:'Close',onclick:()=>$('player').close()}))
+  $('frame').replaceChildren(el('img',{src:c.img,alt:c.name}),...acts.filter(a=>a.at).map(a=>{const[l,t,b,d]=a.at
+    return el('button',{className:'hot',title:a.do,ariaLabel:a.do,style:`left:${l/w*100}%;top:${t/h*100}%;width:${b/w*100}%;height:${d/h*100}%`,onclick:()=>go(find(p,a.to))})}))
+  $('acts').replaceChildren(...acts.map((a,i)=>el('button',{className:i?'':'main',textContent:a.do,onclick:()=>go(find(p,a.to))})),
+    ...(acts.length?[]:[el('strong',{textContent:`End of proposal ${key(p)}`}),el('button',{textContent:'Start over',onclick:()=>open(p,0)}),
+      ...(P[p+1]?[el('button',{className:'main',textContent:`Continue to ${key(p+1)}`,onclick:()=>open(p+1,0)})]:[])]))
+}
+addEventListener('keydown',e=>{if(!$('player').open)return
+  const a=P[p].screens[s].actions?.[0];if(e.key==='ArrowRight'&&a)go(find(p,a.to));if(e.key==='ArrowLeft')back()})
+}</script></body></html>

@@ -43,10 +43,12 @@ end is the PR.
    rules decide edge cases, and what must stay unchanged. Stop and wait.
 2. **Prototypes.** Build up to three variants that reflect the answers. Ground
    them in the real frontend code (its components, styles, and routes) with
-   minimal implementation and no complete backend integration. For each
-   variant, attach screenshots and the interaction sequence to the chat, so
-   the user can pick without running the app. Stop and wait for the pick. The
-   picked variant seeds step 3. Delete the others.
+   minimal implementation and no complete backend integration. Present them so
+   the user can pick without running the app. If every variant is a single
+   screen, attach the screenshots to the chat, labelled A, B and C. If any
+   variant has several screens or states, build the flow board in
+   [references/prototypes.md](references/prototypes.md). Stop and wait for the
+   pick. The picked variant seeds step 3. Delete the others.
 3. **Implement.** Read [references/design.md](references/design.md) before
    writing code. Make the smallest change that meets the requirements, by
    extending what exists.
