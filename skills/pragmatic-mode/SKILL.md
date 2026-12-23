@@ -41,12 +41,16 @@ end is the PR.
    what the code already answers. Ask at most five questions, the ones that
    close the functional requirements: who acts, what outcome they get, which
    rules decide edge cases, and what must stay unchanged. Stop and wait.
-2. **Prototypes.** Build up to three variants that reflect the answers. Ground
-   them in the real frontend code (its components, styles, and routes) with
-   minimal implementation and no complete backend integration. Present them so
-   the user can pick without running the app. If every variant is a single
-   screen, attach the screenshots to the chat, labelled A, B and C. If any
-   variant has several screens or states, build the flow board in
+2. **Prototypes.** Build one variant for each materially different way to meet
+   the answers. Let the open design choices set the number: a single prototype
+   to confirm is right when the existing UI already points to one answer, and a
+   wide-open flow earns more. Never add a variant to reach a count, or one that
+   differs only in detail. Ground them in the real frontend code (its
+   components, styles, and routes) with minimal implementation and no complete
+   backend integration. Present them so the user can pick without running the
+   app. If every variant is a single screen, attach the screenshots to the
+   chat, each labelled with a letter. If any variant has several screens or
+   states, build the flow board in
    [references/prototypes.md](references/prototypes.md). Stop and wait for the
    pick. The picked variant seeds step 3. Delete the others.
 3. **Implement.** Read [references/design.md](references/design.md) before

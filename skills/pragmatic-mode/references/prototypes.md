@@ -29,7 +29,7 @@ edit or restyle the page.
    }
    ```
 
-   - The page letters the proposals A, B, C in order.
+   - The page letters the proposals in order, however many there are.
    - `pitch` is the tradeoff that sets the variant apart, in one or two
      sentences.
    - `viewport` is the capture size in CSS pixels. A screen captured at another
