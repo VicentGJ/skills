@@ -38,7 +38,7 @@ const F=window.FLOWS,P=F.proposals,$=i=>document.getElementById(i),key=i=>String
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 const find=(p,id)=>{const n=P[p].screens.findIndex(s=>s.id===id);if(n<0)throw Error(`Proposal ${key(p)} has no screen "${id}"`);return n}
 let p=0,s=0,past=[]
-$('title').textContent=F.title;$('ask').textContent=F.ask||'Reply in the chat with the letter you pick, or say what to mix.'
+$('title').textContent=F.title;$('ask').textContent=F.ask||'Reply in the chat with your pick, or with what to change.'
 P.forEach((x,i)=>$('main').append(el('section',{},
   el('div',{className:'top'},el('div',{className:'key',style:'flex:none',textContent:key(i)}),
     el('div',{},el('h2',{textContent:x.name}),el('p',{textContent:x.pitch})),
